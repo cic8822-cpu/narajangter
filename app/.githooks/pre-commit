@@ -1,0 +1,2 @@
+#!/bin/sh
+node scripts/scan-secrets.ts --staged || exit 1

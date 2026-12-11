@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./나라장터 api key.txt)",
+      "Read(**/나라장터 api key.txt)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.sqlite)",
+      "Edit(./나라장터 api key.txt)",
+      "Bash(git push:*)",
+      "Read(**/*key*.txt)",
+      "Bash(git -C * push:*)",
+      "Read(~/.narajangteo/**)",
+      "Read(//c/Users/user/.narajangteo/**)",
+      "Read(**/narajangteo-uniform/**)",
+      "Read(**/AppData/Local/narajangteo-uniform/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate.ps1\"",
+            "timeout": 240
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/app/scripts/scan-secrets.ts\" --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
