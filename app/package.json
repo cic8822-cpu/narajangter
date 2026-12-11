@@ -14,7 +14,8 @@
     "start": "node src/main.ts",
     "package": "node scripts/build-portable.ts",
     "verify:phase": "node scripts/verify-phase.ts",
-    "simulate": "node scripts/simulate.ts"
+    "simulate": "node scripts/simulate.ts",
+    "collect": "node scripts/collect.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
